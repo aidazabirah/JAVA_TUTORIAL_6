@@ -90,7 +90,279 @@ Push the --> Stack: [it(bottom), the, the(top)]
 -  --> Pop & print the --> Stack: [it(bottom), the(top)]
 -  --> Pop & print the --> Stack: [it]
 
-Final Output: was age wisdom of it was the the (Remaining stack: [it])
+Final Output: was age wisdom of it was the the 
+Remaining stack: [it]
 
 b) if you are - - determined to - - learn no - - one - can stop you - - -
 
+Push if, Push you, Push are --> Stack: [if (bottom),you, are (top)]
+-  --> Pop & print are --> Stack: [if (bottom), you (top)]
+-  --> Pop & print you --> Stack: [if (bottom)]
+Push determined, Push to --> Stack: [if (bottom), determined, to (top)]
+-  --> Pop & print to --> Stack: [if (bottom), determined (top)]
+-  --> Pop & print determined --> Stack: [if (bottom)]
+Push learn, Push no --> Stack: [if (bottom), learn, no (top)]
+-  --> Pop & print no --> Stack: [if (bottom), learn (top)]
+-  --> Pop & print learn --> Stack: [if (bottom)]
+Push one --> Stack: [if(bottom), one (top)]
+-  --> Pop & print one --> Stack: [if (bottom)]
+Push can, Push stop, Push you --> Stack: [if (bottom), can, stop, you (top)]
+-  --> Pop & print you --> Stack: [if(bottom), can, stop (top)]
+-  --> Pop & print stop --> Stack: [if (bottom), can (top)]
+-  --> Pop & print can --> Stack: [if (bottom)]
+
+Final Output: are you to determined no learn one you stop can 
+Remaining stack: [if]
+
+13. Trace the following code fragment for the input n = 50. Show the contents of the stack after each iteration of the first loop. 
+Then, provide a high-level explanation of what the code does when a positive integer n is entered.
+
+    Stack stack = new Stack(); 
+    while (n > 0) { 
+        stack.push(n % 2); 
+        n /= 2; 
+    } 
+    while (!stack.isEmpty()) 
+        System.out.print(stack.pop()); 
+        System.out.println();
+
+First while loop trace (Stack shown bottom --> top):
+    50 % 2 = 0 pushed; n = 25 --> [0]
+    25 % 2 = 1 pushed; n = 12 --> [0, 1]
+    12 % 2 = 0 pushed; n = 6 --> [0, 1, 0]
+    6 % 2 = 0 pushed; n = 3 --> [0, 1, 0, 0]
+    3 % 2 = 1 pushed; n = 1 --> [0, 1, 0, 0, 1]
+    1 % 2 = 1 pushed; n = 0 --> [0, 1, 0, 0, 1, 1]
+
+Printed output (second loop):  Pops from top to bottom and prints 110010.
+High-level explanation: The program converts a positive decimal integer n into its binary (base-2) representation by repeatedly 
+dividing n by 2, pushing the remainders onto a stack, and popping them off in reverse (LIFO) order.
+
+14. Balance Symbol Checker.
+a) Using a stack, outline an algorithm that reads a string input and checks whether all opening symbols have matching closing 
+   symbols in the correct order.
+
+- Create an empty stack S.   
+- Scan the input string from left to right, one character ch at a time.
+- If ch is an opening symbol ( ( , { , [ ), push ch onto S.
+- If ch is a closing symbol ( ) , } , ] ):
+        - If S is empty, return Not balanced (no matching opening symbol).
+        - Otherwise, pop the top element from S. If the popped symbol does not form a valid pair with ch (() , {}, []), return 
+        Not balanced.
+- Ignore any non-bracket characters.
+- After scanning all characters: 
+        - if S is empty, return Balanced, otherwise, return Not balanced. 
+
+b) For each of the given strings, apply the balanced symbol checker algorithm from  (a), trace the algorithm step by step, showing 
+the stack contents after processing each character. State whether the string is balanced or not balanced, and justify your answer 
+based on the stack operations.
+
+The trace stack shown botton -->top
+i. (){()[]}
+
+    ( --> [(]
+    ) --> [] 
+    { --> [{]
+    ( --> [{, (] 
+    ) --> [{] 
+    [ --> [{, [] 
+    ] --> [{]     
+    } --> []
+    Result: Balanced (Stack is empty at the end, all pairs matched).
+
+ii. [((()){()})] 
+
+    [ --> [[] 
+    ( --> [[, (] 
+    ( --> [[, (, (] 
+    ( --> [[, (, (, (] 
+    ) --> [[, (, (] 
+    ) --> [[, (] 
+    { --> [[, (, {] 
+    ( --> [[, (, {, (] 
+    ) --> [[, (, {] 
+    } --> [[, (] 
+    ) --> [[] 
+    ] --> []
+    Result: Balanced (Stack is empty at the end, all pairs matched).
+
+iii. )(
+
+    ) --> Closing symbol encountered while stack is empty.
+    Result: Not Balanced (no matching opening symbol on stack).
+
+iv. ({)) 
+
+    ( --> [(] 
+    { --> [(, {] 
+    ) --> Pops [{], does not match ). Stop immediately.
+    Result: Not Balanced (mismatched closing symbol).
+
+v. [[} 
+
+    [ --> [[] 
+    [ --> [[, [] 
+    } --> Pops [, does not match }. Stop immediately.
+	Result: Not Balanced (mismatched closing symbol).
+
+
+c) Write a Java program, based on the algorithm above, that reads a string from the user and checks whether all opening symbols 
+have corresponding closing symbols in the correct order. The program should display whether the string is balanced or not.
+
+import java.util.*;
+
+public class BalanceChecker {
+    public static boolean isBalanced(String str) {
+        ArrayDeque<Character> stack = new ArrayDeque<>();
+        for (char ch : str.toCharArray()) {
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            } else if (ch == ')' || ch == '}' || ch == ']') {
+                if (stack.isEmpty()) return false;
+                char top = stack.pop();
+                if ((ch == ')' && top != '(') ||
+                    (ch == '}' && top != '{') ||
+                    (ch == ']' && top != '[')) {
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter expression: ");
+        String input = sc.nextLine();
+        System.out.println(isBalanced(input) ? "Balanced" : "Not Balanced");
+    }
+}
+
+15. Postfix Expression
+a) Differentiate between infix, postfix, and prefix expressions in terms of operator placement and evaluation order.
+- Infix (A + B): Operator is placed between operands. Requires parentheses and strict operator precedence rules to determine 
+evaluation order.
+- Postfix / Reverse Polish Notation (A B +): Operator is placed after operands. Evaluated strictly from left to right using a 
+stack, no parentheses or precedence rules needed.
+- Prefix / Polish Notation (+ A B): Operator is placed before operands. Evaluated from right to left using a stack, no 
+parentheses or precedence rules needed.
+
+b) Using a stack, outline an algorithm that reads a prefix expression and computes its value. Include the handling of operators 
+and operands, and explain how the stack is used in the evaluation.
+- Create an empty operand stack S.
+- Scan the prefix expression from right to left, one token at a time.
+- If the token is an operand, push its numeric value onto S.
+- If the token is a binary operator (+, -, *, /):
+    - Pop the top two operands from S: the first pop is operand1 (left operand), and the second pop is operand2 (right operand).
+    - Compute result = operand1 (operator) operand2 and push result back onto S.
+- After all tokens are processed, pop and return the single remaining value in S as the final answer.
+
+c) Using the algorithm from (a), convert each of the given infix expressions into a prefix expression. Clearly illustrate 
+the steps, including the state of the stack at each stage. 
+
+i. 3 + 4 * 5 
+    Postfix:
+    3 --> Output: 3 | Stack: []
+    + --> Output: 3 | Stack: [+]
+    4 --> Output: 3 4 | Stack: [+]
+    * --> Higher than +, push | Output: 3 4 | Stack: [+, *]
+    5 --> Output: 3 4 5 | Stack: [+, *]
+    End --> Pop *, + 
+    Postfix: 3 4 5 * +
+    Prefix equivalent: + 3 * 4 5
+
+ii. 2 * 5 / 4 + 6
+    Postfix:
+    2 --> Output: 2 | Stack: []
+    * --> Output: 2 | Stack: [*]
+    5 --> Output: 2 5 | Stack: [*]
+    / --> Equal precedence to * (left-associative), pop *, push / | Output: 2 5 * | Stack: [/]
+    4 --> Output: 2 5 * 4 | Stack: [/]
+    + --> Lower than /, pop /, push + | Output: 2 5 * 4 / | Stack: [+]
+    6 --> Output: 2 5 * 4 / 6 | Stack: [+]
+    End --> Pop + 
+    Postfix: 2 5 * 4 / 6 +
+    Prefix equivalent: + / * 2 5 4 6
+
+iii. 2 + 3 / 4 * 6 
+    Postfix:
+    2 --> Output: 2 | Stack: []
+    + --> Output: 2 | Stack: [+]
+    3 --> Output: 2 3 | Stack: [+]
+    / --> Higher than +, push | Output: 2 3 | Stack: [+, /]
+    4 --> Output: 2 3 4 | Stack: [+, /]
+    * --> Equal to /, pop /, push * | Output: 2 3 4 / | Stack: [+, *]
+    6 --> Output: 2 3 4 / 6 | Stack: [+, *]
+    End --> Pop *, + 
+    Postfix: 2 3 4 / 6 * +
+    Prefix equivalent: + 2 * / 3 4 6
+
+iv. 3 * ( 4 + 5 ) 
+    Postfix:
+    3 --> Output: 3 | Stack: []
+    * --> Output: 3 | Stack: [*]
+    ( --> Output: 3 | Stack: [*, (]
+    4 --> Output: 3 4 | Stack: [*, (]
+    + --> Output: 3 4 | Stack: [*, (, +]
+    5 --> Output: 3 4 5 | Stack: [*, (, +]
+    ) --> Pop +, discard ( | Output: 3 4 5 + | Stack: [*]
+    End --> Pop * 
+    Postfix: 3 4 5 + *
+    Prefix equivalent: * 3 + 4 5
+
+v. ( 3 + 7 ) * ( 8 – 5 ) 
+    Postfix:
+    ( --> Stack: [(]
+    3 --> Output: 3 | Stack: [(]
+    + --> Stack: [(, +]
+    7 --> Output: 3 7 | Stack: [(, +]
+    ) --> Pop +, discard ( | Output: 3 7 + | Stack: []
+    * --> Stack: [*]
+    ( --> Stack: [*, (]
+    8 --> Output: 3 7 + 8 | Stack: [*, (]
+    - --> Stack: [*, (, -]
+    5 --> Output: 3 7 + 8 5 | Stack: [*, (, -]
+    ) --> Pop -, discard ( | Output: 3 7 + 8 5 - | Stack: [*]
+    End --> Pop *
+    Postfix: 3 7 + 8 5 - *
+    Prefix equivalent: * + 3 7 - 8 5
+
+d) Evaluate the postfix expression in (c).
+    i. 3 4 5 * +
+    
+        Push 3, 4, 5 --> Stack: [3, 4, 5]
+        * --> 4 x 5 = 20 --> Stack: [3, 20]
+        + --> 3 + 20 = 23
+    
+    ii. 2 5 * 4 / 6 +
+    
+        Push 2, 5 --> * --> 2 x 5 = 10 --> Stack: [10]
+        Push 4 --> / --> 10 / 4 = 2 (integer division, 2.5 in floating-point) --> Stack: [2]
+        Push 6 --> + --> 2 + 6 = 8 (or 8.5 in floating-point)
+    
+    iii. 2 3 4 / 6 * +
+    
+        Push 2, 3, 4 --> / --> 3 / 4 = 0 (integer division, 0.75 in floating-point) --> Stack: [2, 0]
+        Push 6 --> * --> 0 x 6 = 0 (or 0.75 * 6 = 4.5) --> Stack: [2, 0]
+        + --> 2 + 0 = 2 (or 6.5 in floating-point)
+    
+    iv. 3 4 5 + *
+    
+        Push 3, 4, 5 --> + --> 4 + 5 = 9 --> Stack: [3, 9]
+        * --> 3 x 9 = 27
+    
+    v. 3 7 + 8 5 - *
+    
+        Push 3, 7 --> + --> 3 + 7 = 10 --> Stack: [10]
+        Push 8, 5 --> - --> 8 - 5 = 3 --> Stack: [10, 3]
+        * --> 10 x 3 = 30
+
+16. Reversed String. 
+a) Using the concept of a stack, outline an algorithm that reads a string input from the user and outputs the reversed version 
+of that string. 
+    Example: 
+    Input → JAVA 
+    Output → AVAJ
+
+
+b) Write a Java program for (a).
