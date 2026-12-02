@@ -1,0 +1,96 @@
+Tutorial 6 (Stack)
+
+Section A (ANSWER)
+
+1. What is the main purpose of using a Stack in Java?
+To store and manage data in a LIFO (Last-in, First-Out) order, which is useful for tasks like reversing data, backtracking, 
+parsing expression and checking balanced symbols.
+
+2. What are the two primary operations of a Stack?
+- push(): to push an element into the stack.
+- pop(): remove the top element of stack
+
+3. What does the peek() method do in a Java Stack?
+The peek() method retrives and returns the element currently at the top of the stack without removing it.
+
+4. How do you check whether a stack is empty? 
+Using the empty() method for Stack class or iisEmpty() method for both Stack and ArrayDeque, which returns true if empty and 
+false otherwise.
+
+5. Which class is used to implement a stack in Java?
+The Stack class is java.util.Stack and the ArrayDeque is java.util.ArrayDeque.
+
+6. Given the following code segment: 
+
+    Stack<Integer> stack = new Stack<>(); 
+    stack.push(10); 
+    stack.push(20); 
+    stack.push(30); 
+    System.out.println(stack.pop()); 
+    System.out.println(stack.peek()); 
+
+a) What is the output of the program?
+    30
+    20
+
+b) What are the remaining contents of the stack after execution?
+    [10, 20] 10 at bottom, 20 at top.
+
+7. Why is ArrayDeque preferred over the Stack class when implementing a stack in Java?
+Stack extends Vector, making every method synchronized, which introduces unnecessary performance overhead in single-thread programs, 
+ArrayDeque in unsynchronized and backed by a resizable circular array, making it significanly faster.
+
+8. Which ArrayDeque methods are commonly used to implement stack operations? 
+- push(E): adds an element to the topp of the stack
+- pop(): removes and returns the top element
+- peek(): returns the top element without removing it
+- isEmpty(): checks if the stack has no elements
+
+9.  What happens if you call pop() on an empty ArrayDeque? 
+It throws a NoSuchElementException.
+
+10. Can ArrayDeque store null values? Why or why not? 
+No. ArrayDeque prohibits null elements because methods like peek() and poll() return null as a special sentinel value to indicate 
+that the deque is empty, allowing null elements would make it ambiguous whether the deque is empty or contains null.
+
+11. Given the following code segment: 
+
+    ArrayDeque<String> stack = new ArrayDeque<>(); 
+    stack.push("A"); 
+    stack.push("B"); 
+    stack.pop(); 
+    System.out.println(stack.peek()); 
+
+a) What is the output of the program?
+    A 
+  Because push("A"), push("B") get Stack: [B (top), A(bottom)], pop() removes "B" get Stack: [A], peek() prints "A".
+
+b) What are the remaining contents of the stack after execution? 
+    [A]
+
+12. Based on the input provided, demonstrate the changes in the stack contents and the resulting output generated according to the 
+algorithm below:  
+    if it’s a word, push into stack 
+    if it's a '-', pop from stack and print 
+
+a)  it was - the age - of wisdom - - it - was - the - - 
+
+Push it, Push was --> Stack: [it (bottom), was (top)]
+-  --> Pop & print was --> Stack: [it (bottom)]
+Push the, Push age --> Stack: [it (bottom), the, age (top)]
+-  --> Pop & print age --> Stack: [it (bottom),  the (top)]
+Push of, Push wisdom --> Stack: [it (bottom), the, of, wisdom (top)]
+-  --> Pop & print wisdom --> Stack: [it (bottom), the, of (top)]
+-  --> Pop & print of --> Stack: [it (bottom), the (top)]
+Push it --> Stack: [it (bottom), the, it (top)]
+-  --> Pop & print it --> Stack: [it (bottom), the(top)]
+Push was --> Stack: [it(bottom), the, was(top)]
+-  --> Pop & print was --> Stack: [it(bottom), the(top)]
+Push the --> Stack: [it(bottom), the, the(top)]
+-  --> Pop & print the --> Stack: [it(bottom), the(top)]
+-  --> Pop & print the --> Stack: [it]
+
+Final Output: was age wisdom of it was the the (Remaining stack: [it])
+
+b) if you are - - determined to - - learn no - - one - can stop you - - -
+
