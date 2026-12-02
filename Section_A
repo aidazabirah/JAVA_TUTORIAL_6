@@ -364,5 +364,34 @@ of that string.
     Input → JAVA 
     Output → AVAJ
 
+- Create an empty character stack S.
+- Read the input string from the user.
+- Loop through each character of the string from left to right and push it onto S.
+- Initialize an empty string/StringBuilder reversed.
+- While S is not empty, pop() a character from S and append it to reversed.
+- Display reversed.
 
 b) Write a Java program for (a).
+
+import java.util.ArrayDeque;
+import java.util.Scanner;
+
+public class ReversedString {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String input = scanner.nextLine();
+
+        ArrayDeque<Character> stack = new ArrayDeque<>();
+        for (int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
+        }
+
+        StringBuilder reversed = new StringBuilder();
+        while (!stack.isEmpty()) {
+            reversed.append(stack.pop());
+        }
+
+        System.out.println("Reversed string: " + reversed.toString());
+    }
+}
